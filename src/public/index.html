@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Grupo 4 - LoRaWAN Fullstack</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Grupo 4 - Monitoreo LoRaWAN</h1>
+
+  <p>
+    Aplicativo Fullstack para recibir datos de ChirpStack mediante MQTT,
+    guardarlos en MongoDB y mostrarlos en una interfaz web.
+  </p>
+
+  <section>
+    <h2>Registrar nodo</h2>
+
+    <form id="nodeForm">
+      <input type="text" id="devEUI" placeholder="DevEUI del nodo" required>
+      <input type="text" id="nombre" placeholder="Nombre del nodo">
+      <input type="text" id="ubicacion" placeholder="Ubicación">
+      <button type="submit">Guardar nodo</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Nodos registrados</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>DevEUI</th>
+          <th>Nombre</th>
+          <th>Ubicación</th>
+          <th>RSSI</th>
+          <th>SNR</th>
+          <th>Último uplink</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+
+      <tbody id="nodesTable">
+        <tr>
+          <td colspan="7">Sin nodos registrados todavía</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="detailSection" class="hidden">
+    <h2>Detalle del nodo</h2>
+
+    <div id="nodeDetail"></div>
+    <h3>Gráfica RSSI en el tiempo</h3>
+
+<div class="chart-container">
+  <canvas id="rssiChart"></canvas>
+</div>
+
+    <h3>Historial de uplinks</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Payload Base64</th>
+          <th>Payload decodificado</th>
+          <th>RSSI</th>
+          <th>SNR</th>
+        </tr>
+      </thead>
+
+      <tbody id="historyTable">
+        <tr>
+          <td colspan="5">Seleccione un nodo para ver el historial</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+ <script src="app.js"></script>
+</body>
+</html>
